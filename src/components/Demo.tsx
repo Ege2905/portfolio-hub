@@ -15,7 +15,7 @@ export function Demo({ name, url }: { name: string; url: string }) {
           title={`Demo: ${name}`}
           className={styles.rahmen}
           sandbox="allow-scripts allow-same-origin allow-pointer-lock"
-          allow="fullscreen"
+          allow="fullscreen; clipboard-write"
         />
       ) : (
         <div className={styles.start}>

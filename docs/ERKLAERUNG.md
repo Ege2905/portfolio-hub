@@ -61,6 +61,7 @@ Der Shader kennt für jeden Punkt den Platz in der alten und in der neuen Figur.
 - **Eine Datendatei statt Datenbank:** Es gibt nur wenige Projekte, und nur ich ändere sie.
 - **Demos per `iframe`, erst auf Klick:** Projekte bleiben unabhängig, und die Projektseite öffnet schnell.
 - **Schriften mitliefern:** Der Browser der Besucher fragt nichts bei Google an.
+- **Hosting bei Vercel:** Jeder Push auf `main` baut und veröffentlicht die Seite automatisch. Der Gratis-Tarif reicht dafür.
 
 ## Mögliche Fragen im Gespräch
 

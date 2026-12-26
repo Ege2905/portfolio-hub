@@ -2,6 +2,8 @@
 
 Eine Webseite, die meine Projekte sammelt und ihre Demos direkt im Browser ausführt. Bis zu 64.000 Lichtpunkte formen beim Scrollen für jedes Projekt eine eigene 3D-Figur, mit selbst geschriebenen WebGL-Shadern.
 
+**[Seite ansehen](https://ege-dugan.vercel.app)**
+
 ## Lokal starten
 
 Du brauchst Node.js 22 oder neuer.

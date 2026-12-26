@@ -34,7 +34,7 @@ export const projekte: Projekt[] = [
       "Die Figuren bestehen aus bis zu 64.000 Lichtpunkten. Ihre Bewegung berechnet die Grafikkarte mit selbst geschriebenen Shadern, ganz ohne 3D-Bibliothek.",
     ],
     technik: ["Next.js", "TypeScript", "WebGL"],
-    status: "in-arbeit",
+    status: "fertig",
     repoUrl: "https://github.com/Ege2905/portfolio-hub",
   },
   {

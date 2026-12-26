@@ -1,0 +1,60 @@
+.kopf {
+  display: grid;
+  gap: 1.25rem;
+  padding: var(--rand);
+  background: var(--blau);
+  color: var(--hell);
+}
+
+.kopf h1 {
+  margin: clamp(2rem, 7vw, 6rem) 0 0;
+  font-family: var(--schrift-titel), sans-serif;
+  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.kopf p {
+  max-width: 44ch;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.inhalt {
+  display: grid;
+  gap: 3.5rem;
+  padding: clamp(3rem, 6vw, 5rem) var(--rand);
+}
+
+.spalten {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+}
+
+.text {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.fakten {
+  margin: 0;
+}
+
+.fakten dt {
+  color: var(--leise);
+  font-size: 1rem;
+}
+
+.fakten dd {
+  margin: 0 0 1.25rem;
+}
+
+@media (max-width: 44rem) {
+  .spalten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,59 @@
+:root {
+  --blau: #1f35c7;
+  --hell: #f3f5fb;
+  --tinte: #10163a;
+  --leise: #505879;
+  --linie: #c5cce6;
+  --gelb: #ffc93c;
+  --rand: clamp(1.25rem, 4vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--hell);
+  color: var(--tinte);
+  font-family: var(--schrift-text), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--schrift-titel), sans-serif;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

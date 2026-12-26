@@ -1,0 +1,20 @@
+.name {
+  position: relative;
+  margin: 0;
+  padding-block: 0.12em;
+  font-family: var(--schrift-titel), sans-serif;
+  font-size: clamp(5.5rem, 25vw, 23rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  cursor: default;
+  user-select: none;
+}
+
+.wort {
+  display: block;
+}
+
+.buchstabe {
+  display: inline-block;
+}

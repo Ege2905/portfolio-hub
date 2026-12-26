@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Demo } from "@/components/Demo";
+import { Einzelfigur } from "@/components/Einzelfigur";
 import { profil } from "@/data/profil";
-import { findeProjekt, projekteMitSeite } from "@/lib/projekte";
+import { findeProjekt, projekteMitSeite, titelMitTrennung } from "@/lib/projekte";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,10 +27,13 @@ export default async function Projektseite({ params }: Props) {
 
   return (
     <>
+      <Einzelfigur figur={projekt.figur} className={styles.leinwand} />
       <header className={styles.kopf}>
-        <Link href="/">{profil.name}</Link>
-        <h1>{projekt.name}</h1>
-        <p>{projekt.kurz}</p>
+        <Link href="/#projekte">{profil.name}</Link>
+        <div>
+          <h1>{titelMitTrennung(projekt)}</h1>
+          <p>{projekt.kurz}</p>
+        </div>
       </header>
       <main className={styles.inhalt}>
         {projekt.demoUrl && <Demo name={projekt.name} url={projekt.demoUrl} />}
@@ -52,6 +56,9 @@ export default async function Projektseite({ params }: Props) {
             )}
           </dl>
         </div>
+        <p>
+          <Link href="/datenschutz">Datenschutz</Link>
+        </p>
       </main>
     </>
   );

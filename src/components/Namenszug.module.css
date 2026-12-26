@@ -1,20 +1,42 @@
 .name {
-  position: relative;
-  margin: 0;
-  padding-block: 0.12em;
-  font-family: var(--schrift-titel), sans-serif;
-  font-size: clamp(5.5rem, 25vw, 23rem);
-  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  gap: 0.22em;
+  font-size: clamp(4.5rem, 17.5vw, 19rem);
   line-height: 0.82;
-  letter-spacing: -0.045em;
-  cursor: default;
-  user-select: none;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.wort {
-  display: block;
-}
-
-.buchstabe {
+/* Die Maske schneidet den Buchstaben ab, solange er noch unter der Zeile steht. */
+.maske {
   display: inline-block;
+  overflow: hidden;
+  margin: -0.12em -0.035em -0.26em;
+  padding: 0.12em 0.035em 0.26em;
+}
+
+.maske > span {
+  display: inline-block;
+  animation: hoch 1.5s var(--sanft) both;
+}
+
+@keyframes hoch {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@media (max-width: 48rem) {
+  .name {
+    flex-direction: column;
+    gap: 0;
+    font-size: 27vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maske > span {
+    animation: none;
+  }
 }

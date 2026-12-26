@@ -1,3 +1,5 @@
+import type { Figur } from "@/buehne/formen";
+
 export type Status = "fertig" | "in-arbeit" | "geplant";
 
 export type Projekt = {
@@ -9,6 +11,12 @@ export type Projekt = {
   beschreibung: string[];
   technik: string[];
   status: Status;
+  /** Figur, zu der sich die Partikel formen. */
+  figur: Figur;
+  /** Name mit | an erlaubten Trennstellen, für große Überschriften. */
+  trennung?: string;
+  /** Bekommt auf der Startseite einen eigenen Abschnitt mit Figur. */
+  rundgang?: boolean;
   repoUrl?: string;
   /** Adresse der Live-Demo, wird auf der Projektseite eingebettet. */
   demoUrl?: string;
@@ -18,27 +26,39 @@ export const projekte: Projekt[] = [
   {
     slug: "portfolio-hub",
     name: "Portfolio-Hub",
+    figur: "knoten",
     kurz: "Diese Webseite: Sie sammelt alle Projekte und führt ihre Demos direkt im Browser aus.",
     beschreibung: [
       "Der Hub zeigt alle Projekte an einem Ort. Jedes Projekt liegt in einem eigenen Repository und bringt seine eigene Demo mit, der Hub bettet sie nur ein. So bleibt jedes Projekt für sich lauffähig.",
       "Alle Seiten entstehen beim Bauen als fertiges HTML. Es gibt keinen eigenen Server und keine Datenbank. Neue Projekte kommen über einen Eintrag in einer einzigen Datei dazu.",
-      "Die Buchstaben auf der Startseite hängen an simulierten Federn. Sie weichen dem Mauszeiger aus und schwingen zurück.",
+      "Die Figuren bestehen aus bis zu 64.000 Lichtpunkten. Ihre Bewegung berechnet die Grafikkarte mit selbst geschriebenen Shadern, ganz ohne 3D-Bibliothek.",
     ],
-    technik: ["Next.js", "React", "TypeScript"],
+    technik: ["Next.js", "TypeScript", "WebGL"],
     status: "in-arbeit",
     repoUrl: "https://github.com/Ege2905/portfolio-hub",
   },
   {
     slug: "physiksimulation",
     name: "Physiksimulation",
-    kurz: "Partikel, Stoff und Flüssigkeit live mit Reglern steuern.",
-    beschreibung: [],
+    figur: "stoff",
+    rundgang: true,
+    trennung: "Physik|simulation",
+    kurz: "Ein Tuch zerschneiden, Wasserbahnen bauen und Kugeln wirbeln lassen.",
+    beschreibung: [
+      "Drei Welten zum Anfassen: ein Tuch, das im Wind weht und reißen kann, eine Flüssigkeit und Kugeln, die voneinander abprallen. Mit Eimer, Wänden und Rädern entstehen eigene Wasserbahnen, durch die ein Fluss oder ein Tsunami läuft. Schwerkraft, Wind und Zähigkeit lassen sich live verstellen.",
+      "Die Physik ist selbst geschrieben, ohne fertige Bibliothek. Ein Raster findet benachbarte Teilchen schnell genug, um Tausende davon in Echtzeit zu berechnen.",
+      "Automatische Tests prüfen, ob die Physik stimmt, zum Beispiel ob Energie und Schwung bei Zusammenstößen erhalten bleiben.",
+    ],
     technik: ["TypeScript", "WebGL"],
-    status: "geplant",
+    status: "fertig",
+    repoUrl: "https://github.com/Ege2905/physiksimulation",
+    demoUrl: "https://ege2905.github.io/physiksimulation/",
   },
   {
     slug: "schach-ki",
     name: "Schach-KI",
+    figur: "koenig",
+    rundgang: true,
     kurz: "Gegen den Computer spielen und sehen, welche Züge er durchrechnet.",
     beschreibung: [],
     technik: ["TypeScript", "Web Worker"],
@@ -46,7 +66,9 @@ export const projekte: Projekt[] = [
   },
   {
     slug: "energie-dashboard",
-    name: "Energie- und Wetter-Dashboard",
+    name: "Energie und Wetter",
+    figur: "wind",
+    rundgang: true,
     kurz: "Wie Wind und Sonne den deutschen Strommix verändern, mit offenen Daten.",
     beschreibung: [],
     technik: ["TypeScript", "GitHub Actions"],
@@ -55,6 +77,8 @@ export const projekte: Projekt[] = [
   {
     slug: "neuronales-netz",
     name: "Neuronales Netz",
+    figur: "netz",
+    rundgang: true,
     kurz: "Eine Ziffer zeichnen und erkennen lassen, ohne fertige KI-Bibliothek.",
     beschreibung: [],
     technik: ["Python", "NumPy", "TypeScript"],
@@ -63,6 +87,9 @@ export const projekte: Projekt[] = [
   {
     slug: "programmiersprache",
     name: "Programmiersprache",
+    figur: "klammern",
+    rundgang: true,
+    trennung: "Programmier|sprache",
     kurz: "Eine kleine eigene Sprache mit Online-Editor und Kommandozeilen-Programm.",
     beschreibung: [],
     technik: ["TypeScript", "npm"],
@@ -71,6 +98,9 @@ export const projekte: Projekt[] = [
   {
     slug: "routenoptimierer",
     name: "Routenoptimierer",
+    figur: "globus",
+    rundgang: true,
+    trennung: "Routen|optimierer",
     kurz: "Mehrere Algorithmen suchen auf einer Karte um die Wette die kürzeste Route.",
     beschreibung: [],
     technik: ["TypeScript", "MapLibre"],
@@ -79,6 +109,7 @@ export const projekte: Projekt[] = [
   {
     slug: "cinematic-website",
     name: "Cinematic Website",
+    figur: "blende",
     kurz: "Eine Geschichte zum Scrollen über ein erfundenes Produkt.",
     beschreibung: [],
     technik: ["Next.js", "GSAP", "Three.js"],
@@ -87,6 +118,7 @@ export const projekte: Projekt[] = [
   {
     slug: "whiteboard",
     name: "Echtzeit-Whiteboard",
+    figur: "skizze",
     kurz: "Zu mehreren gleichzeitig auf einer Fläche zeichnen.",
     beschreibung: [],
     technik: ["TypeScript", "Supabase"],
@@ -95,6 +127,7 @@ export const projekte: Projekt[] = [
   {
     slug: "unity-spiel",
     name: "Unity-Spiel",
+    figur: "gamepad",
     kurz: "Ein kleines, fertiges Spiel, das im Browser läuft.",
     beschreibung: [],
     technik: ["C#", "Unity"],

@@ -1,0 +1,282 @@
+.leinwand,
+.schleier {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.schleier {
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgb(7 8 13 / 0.75) 100%);
+}
+
+.leiste {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem var(--rand);
+}
+
+.leiste span {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.stationen {
+  position: fixed;
+  z-index: 3;
+  right: 0.75rem;
+  top: 50%;
+  display: grid;
+  transform: translateY(-50%);
+}
+
+.stationen a {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  height: 1.75rem;
+  padding: 0;
+  background: none;
+}
+
+.stationen a::before {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--perle);
+  opacity: 0.5;
+  transition:
+    width 0.6s var(--sanft),
+    opacity 0.4s;
+}
+
+.stationen a:hover::before,
+.stationen a[aria-current]::before {
+  width: 1.75rem;
+  opacity: 1;
+}
+
+.stationen span {
+  position: absolute;
+  right: 2.75rem;
+  top: 50%;
+  padding: 0.2rem 0.7rem;
+  background: var(--nacht);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.5rem, -50%);
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--sanft);
+}
+
+.stationen a:hover span,
+.stationen a:focus-visible span {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.inhalt {
+  position: relative;
+  z-index: 2;
+  /* Waagerecht ziehen dreht die Figur, senkrecht wischen scrollt weiter. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.inhalt p,
+.inhalt h2 {
+  user-select: text;
+}
+
+.inhalt > section {
+  height: 170vh;
+  padding-inline: var(--rand);
+}
+
+.inhalt > .start {
+  height: 150vh;
+}
+
+.fest {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+}
+
+.unten {
+  position: absolute;
+  inset: auto 0 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  animation: einblenden 1.6s 1.3s both;
+}
+
+.unten p {
+  max-width: 22rem;
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+  }
+}
+
+.text {
+  max-width: min(42vw, 40rem);
+}
+
+.rechts .fest {
+  align-items: flex-end;
+  padding-right: 2.5rem;
+}
+
+.text h2 {
+  font-size: clamp(3rem, 6.6vw, 7.5rem);
+  line-height: 0.95;
+}
+
+.text p {
+  max-width: 25rem;
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
+}
+
+.text .leise {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.leise {
+  color: var(--leise);
+}
+
+.inhalt > .uebersicht {
+  display: grid;
+  align-items: center;
+  height: auto;
+  min-height: 100vh;
+  padding-block: 6rem 3rem;
+}
+
+.uebersicht h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+  line-height: 1;
+}
+
+.uebersicht ul {
+  width: min(34rem, 42vw);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uebersicht li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid var(--linie);
+}
+
+.uebersicht li a,
+.uebersicht li button {
+  flex: 1;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.6s var(--sanft),
+    opacity 0.4s;
+}
+
+.uebersicht ul:has([data-gewaehlt]) li:not([data-gewaehlt]) :is(a, button) {
+  opacity: 0.6;
+}
+
+.uebersicht li[data-gewaehlt] :is(a, button) {
+  transform: translateX(1rem);
+}
+
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 48rem) {
+  .nurBreit {
+    display: none;
+  }
+
+  .stationen {
+    display: none;
+  }
+
+  .leiste span {
+    gap: 1.25rem;
+  }
+
+  .text {
+    max-width: none;
+  }
+
+  .text p {
+    margin-top: 1rem;
+  }
+
+  .rechts .fest {
+    align-items: flex-start;
+    padding-right: 0;
+  }
+
+  .inhalt > section:not(.start) .fest {
+    justify-content: flex-end;
+    padding-bottom: 4rem;
+  }
+
+  .unten {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .inhalt > .uebersicht {
+    align-items: end;
+    padding-block: 50svh 2rem;
+  }
+
+  .uebersicht ul {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unten {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { projekte, type Projekt } from "@/data/projekte";
-import { findeProjekt, geplanteProjekte, projekteMitSeite } from "./projekte";
+import { findeProjekt, projekteMitSeite, titelMitTrennung } from "./projekte";
 
 const basis: Projekt = {
   slug: "a",
@@ -9,6 +9,7 @@ const basis: Projekt = {
   beschreibung: ["Text"],
   technik: ["TypeScript"],
   status: "fertig",
+  figur: "knoten",
 };
 
 describe("Projektdaten", () => {
@@ -25,6 +26,10 @@ describe("Projektdaten", () => {
     }
   });
 
+  it("behalten mit Trennstellen denselben Namen", () => {
+    for (const p of projekte) expect(titelMitTrennung(p).replaceAll("\u00ad", "")).toBe(p.name);
+  });
+
   it("nutzen nur sichere Demo-Adressen", () => {
     for (const p of projekte) if (p.demoUrl) expect(p.demoUrl).toMatch(/^https:\/\//);
   });
@@ -33,9 +38,8 @@ describe("Projektdaten", () => {
 describe("Auswahl", () => {
   const liste: Projekt[] = [basis, { ...basis, slug: "b", status: "geplant" }];
 
-  it("trennt fertige und geplante Projekte", () => {
+  it("gibt nur begonnenen Projekten eine Seite", () => {
     expect(projekteMitSeite(liste).map((p) => p.slug)).toEqual(["a"]);
-    expect(geplanteProjekte(liste).map((p) => p.slug)).toEqual(["b"]);
   });
 
   it("findet keine Seite für geplante oder unbekannte Projekte", () => {

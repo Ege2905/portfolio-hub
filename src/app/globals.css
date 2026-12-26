@@ -1,11 +1,11 @@
 :root {
-  --blau: #1f35c7;
-  --hell: #f3f5fb;
-  --tinte: #10163a;
-  --leise: #505879;
-  --linie: #c5cce6;
-  --gelb: #ffc93c;
-  --rand: clamp(1.25rem, 4vw, 4rem);
+  --nacht: #07080d;
+  --flaeche: #11131c;
+  --perle: #f1ece2;
+  --leise: #a9aab6;
+  --linie: rgb(241 236 226 / 0.18);
+  --rand: clamp(1.5rem, 5vw, 5.5rem);
+  --sanft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -14,46 +14,60 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  background: var(--hell);
-  color: var(--tinte);
-  font-family: var(--schrift-text), sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.55;
+html {
+  background: var(--nacht);
 }
 
-h2,
-h3 {
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
   margin: 0;
-  font-family: var(--schrift-titel), sans-serif;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  color: var(--perle);
+  font-family: var(--schrift-text), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--schrift-titel), serif;
+  font-weight: 400;
+  /* Die Strichstärke für mittlere Größen: Die dünnen Linien bleiben so auch groß lesbar. */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 34;
+  letter-spacing: -0.035em;
 }
 
 p {
   margin: 0;
-  max-width: 62ch;
   text-wrap: pretty;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  padding-bottom: 0.15em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--sanft);
+}
+
+a:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+  outline: 2px solid var(--perle);
+  outline-offset: 6px;
 }
 
-.nur-vorlesen {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+::selection {
+  background: var(--perle);
+  color: var(--nacht);
 }

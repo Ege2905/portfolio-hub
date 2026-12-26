@@ -1,0 +1,22 @@
+.seite {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+  padding: 1.75rem var(--rand) 5rem;
+}
+
+.seite > a {
+  justify-self: start;
+}
+
+.seite h1 {
+  margin-top: 4rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.seite h2 {
+  margin-top: 2rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}

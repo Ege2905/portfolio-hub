@@ -1,43 +1,56 @@
+.leinwand {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .kopf {
-  display: grid;
-  gap: 1.25rem;
-  padding: var(--rand);
-  background: var(--blau);
-  color: var(--hell);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.75rem var(--rand) clamp(2.5rem, 7vh, 5rem);
+  touch-action: pan-y;
+}
+
+.kopf > a {
+  align-self: flex-start;
 }
 
 .kopf h1 {
-  margin: clamp(2rem, 7vw, 6rem) 0 0;
-  font-family: var(--schrift-titel), sans-serif;
-  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  font-size: clamp(3rem, 9vw, 9.5rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
-  overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .kopf p {
-  max-width: 44ch;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  line-height: 1.35;
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
 }
 
 .inhalt {
+  position: relative;
   display: grid;
-  gap: 3.5rem;
-  padding: clamp(3rem, 6vw, 5rem) var(--rand);
+  gap: 4rem;
+  padding: clamp(3.5rem, 8vw, 7rem) var(--rand);
+  background: var(--nacht);
 }
 
 .spalten {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 2.5rem 4rem;
+  gap: 2.5rem 5rem;
 }
 
 .text {
   display: grid;
   gap: 1.25rem;
   align-content: start;
+  max-width: 40rem;
+  font-size: 1.1875rem;
 }
 
 .fakten {
@@ -46,14 +59,27 @@
 
 .fakten dt {
   color: var(--leise);
-  font-size: 1rem;
 }
 
 .fakten dd {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
 }
 
-@media (max-width: 44rem) {
+/* Weicher Übergang, damit die Figur nicht hart abgeschnitten wird. */
+.inhalt::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 30vh;
+  background: linear-gradient(transparent, var(--nacht));
+  pointer-events: none;
+}
+
+.kopf > * {
+  z-index: 1;
+}
+
+@media (max-width: 48rem) {
   .spalten {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -44,9 +44,9 @@ export default function Datenschutz() {
         .
       </p>
       <p>
-        Die Demo von GLBES liegt dagegen auf einer eigenen Seite bei Vercel. Startest du sie, zählt Vercel den Aufruf ohne
-        Cookies, und für aktuelle Vorhersagen fragt dein Browser beim Wetterdienst Open-Meteo in der Schweiz nach. Mehr dazu
-        steht in der <a href="https://www.glbes.com/datenschutz/">Datenschutzerklärung von GLBES</a>.
+        Die Demo von GLBES liegt dagegen auf einer eigenen Seite bei Vercel. Startest du sie, erhält Vercel deine
+        IP-Adresse und technische Daten. Für aktuelle Vorhersagen fragt dein Browser beim Wetterdienst Open-Meteo in der
+        Schweiz nach. Mehr dazu steht in der <a href="https://www.glbes.com/datenschutz/">Datenschutzerklärung von GLBES</a>.
       </p>
 
       <h2>Links</h2>

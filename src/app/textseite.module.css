@@ -20,3 +20,7 @@
   font-size: 1.75rem;
   line-height: 1.2;
 }
+
+.seite address {
+  font-style: normal;
+}

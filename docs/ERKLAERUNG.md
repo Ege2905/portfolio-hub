@@ -8,7 +8,7 @@ Der Hub ist eine Webseite aus fertig gebauten HTML-Seiten. Im Hintergrund schweb
 
 | Datei | Aufgabe |
 |---|---|
-| `src/data/profil.ts` | Name, GitHub und LinkedIn |
+| `src/data/profil.ts` | Name, E-Mail, GitHub und LinkedIn |
 | `src/data/projekte.ts` | Alle Projekte als Liste, jedes mit seiner Figur |
 | `src/lib/projekte.ts` | Filtert die Liste, zum Beispiel: Wer hat eine Seite? |
 | `src/buehne/formen.ts` | Beschreibt die Figuren als Punktwolken |
@@ -20,6 +20,7 @@ Der Hub ist eine Webseite aus fertig gebauten HTML-Seiten. Im Hintergrund schweb
 | `src/components/Demo.tsx` | Startet eine eingebettete Demo per Klick |
 | `src/app/projekte/[slug]/page.tsx` | Vorlage für jede Projektseite |
 | `src/app/datenschutz/page.tsx` | Datenschutzseite |
+| `src/app/impressum/page.tsx` | Impressum, die Anschrift kommt aus Vercel |
 
 `[slug]` ist ein Platzhalter. Aus `/projekte/schach-ki` wird der Slug `schach-ki`, und die Vorlage sucht das passende Projekt in der Liste.
 
@@ -61,6 +62,7 @@ Der Shader kennt für jeden Punkt den Platz in der alten und in der neuen Figur.
 - **Eine Datendatei statt Datenbank:** Es gibt nur wenige Projekte, und nur ich ändere sie.
 - **Demos per `iframe`, erst auf Klick:** Projekte bleiben unabhängig, und die Projektseite öffnet schnell.
 - **Schriften mitliefern:** Der Browser der Besucher fragt nichts bei Google an.
+- **Anschrift nicht im Code:** Der Code ist öffentlich, und Git vergisst nichts. Deshalb liegt die Anschrift als Umgebungsvariable `IMPRESSUM_ANSCHRIFT` bei Vercel, zum Beispiel `Musterweg 1, 12345 Musterstadt`. Beim Bauen kommt sie ins Impressum. Fehlt sie, gibt es weder die Seite noch Links dorthin. Nach einer Änderung muss Vercel neu bauen.
 - **Hosting bei Vercel:** Jeder Push auf `main` baut und veröffentlicht die Seite automatisch. Der Gratis-Tarif reicht dafür.
 
 ## Mögliche Fragen im Gespräch

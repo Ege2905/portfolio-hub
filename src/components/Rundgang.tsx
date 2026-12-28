@@ -9,10 +9,10 @@ import { hatSeite, imRundgang, statusText, titelMitTrennung } from "@/lib/projek
 import { Namenszug } from "./Namenszug";
 import styles from "./Rundgang.module.css";
 
-type Props = { profil: typeof Profil; projekte: Projekt[] };
+type Props = { profil: typeof Profil; projekte: Projekt[]; mitImpressum: boolean };
 
 /** Die Startseite: Jeder Abschnitt gehört zu einer Figur, beim Scrollen verwandeln sie sich. */
-export function Rundgang({ profil, projekte }: Props) {
+export function Rundgang({ profil, projekte, mitImpressum }: Props) {
   const leinwand = useRef<HTMLCanvasElement>(null);
   const inhalt = useRef<HTMLElement>(null);
   const buehne = useRef<Buehne | null>(null);
@@ -122,6 +122,7 @@ export function Rundgang({ profil, projekte }: Props) {
             <p className={styles.fuss}>
               {profil.linkedin && <a href={profil.linkedin}>Kontakt über LinkedIn</a>}
               <a href={profil.github}>GitHub</a>
+              {mitImpressum && <Link href="/impressum">Impressum</Link>}
               <Link href="/datenschutz">Datenschutz</Link>
             </p>
           </div>

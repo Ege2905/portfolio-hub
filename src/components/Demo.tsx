@@ -14,7 +14,7 @@ export function Demo({ name, url }: { name: string; url: string }) {
           src={url}
           title={`Demo: ${name}`}
           className={styles.rahmen}
-          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
           allow="fullscreen; clipboard-write"
         />
       ) : (

@@ -35,13 +35,18 @@ export default function Datenschutz() {
 
       <h2>Demos</h2>
       <p>
-        Die Demos liegen bei GitHub Pages, einem Dienst von GitHub Inc. in den USA. Erst wenn du auf
+        Die meisten Demos liegen bei GitHub Pages, einem Dienst von GitHub Inc. in den USA. Erst wenn du auf
         „Demo starten“ klickst, baut dein Browser eine Verbindung dorthin auf. GitHub erhält dann
         deine IP-Adresse und technische Daten. Was du in einer Demo machst, bleibt in deinem Browser. Mehr dazu steht in der{" "}
         <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">
           Datenschutzerklärung von GitHub
         </a>
         .
+      </p>
+      <p>
+        Die Demo von GLBES liegt dagegen auf einer eigenen Seite bei Vercel. Startest du sie, zählt Vercel den Aufruf ohne
+        Cookies, und für aktuelle Vorhersagen fragt dein Browser beim Wetterdienst Open-Meteo in der Schweiz nach. Mehr dazu
+        steht in der <a href="https://www.glbes.com/datenschutz/">Datenschutzerklärung von GLBES</a>.
       </p>
 
       <h2>Links</h2>

@@ -205,6 +205,49 @@ const globus: Form = (r) => {
   return [(m[0] / l) * hoehe + streu(), (m[1] / l) * hoehe + streu(), (m[2] / l) * hoehe + streu(), 1 + t];
 };
 
+/**
+ * Land und Meer als Raster von 120 mal 60 Feldern, ein Bit pro Feld, oben links ist 180° West am Nordpol.
+ * Berechnet aus den gemeinfreien Ländergrenzen von Natural Earth.
+ */
+const LANDKARTE = atob(
+  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4P+AAAAAAAAAAAAAAAD/P//ABYAAAYAAAAAAABbcf/+AAAACADwAAAAAAcrMB/+AAAAgX/dhAAAYABy/g/wAAEADf///+Ax////64/gAB/z/f/////I////6weBgDv///////+B///+DAMAAPf//////9cAIP/+DoAACLf/////+BAAAH//j8AACGf/////4DAAAB//7+AAFv///////CAAAAf//wAAB////////AAAAAf//wAAB/9c////8AAAAAf//gAAF28d////5AAAAAf/+AAAHBz+///9gAAAAAf/+AAAHCX8///+iAAAAAP/8AAAD4A////8MAAAAAH/4AAAH+Z////8QAAAAAB8IAAAP//9///+AAAAAAA8AAAAf//+P//8AAAAAAAYEAAAf//fx//wAAAAAAAcggAAf//Pg8egAAAAAAAHgAAAf//vA4XCAAAAAAAAwAAA///8AYDAAAAAAAAARwAAf//+AYBAAAAAAAAAD8AAP//+AAABAAAAAAAAD/gAEH/8AAIMAAAAAAAAD/gAAH/4AAG4AAAAAAAAH/YAAH/wAACaoAAAAAAAH/+AAD/gAACAHAAAAAAAH//AAD/gAAAwDgAAAAAAD//AAB/gAAAAAAAIAAAAB/+AAD/yAAAAZAAAAAAAA/+AAD/mAAAB/AAAAAAAAf+AAD/EAAAD/gAAAAAAAf8AAB/MAAAP/wAAAAAAA/wAAB+AAAAP/4AAAAAAA/wAAB+AAAAP/4AAAAAAA/gAAA8AAAAH/4AAAAAAA/AAAAgAAAAEDwAAAAAAB+AAAAAAAAAABwCAAAAAB4AAAAAAAAAAAACAAAAAAwAAAAAAAAAAAAEAAAAABwAAAAAAAAAAAAIAAAAABgAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAHwD///AAAAAAAA4AAALD/+/////AAAAAH08AAf/////////wAB////gAP//////////AAj///+gcP/////////+AAH////5////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+);
+const LAND: number[] = [];
+for (let i = 0; i < 120 * 60; i++) if (LANDKARTE.charCodeAt(i >> 3) & (128 >> (i & 7))) LAND.push(i);
+/** Felder nah am Äquator sind größer und brauchen mehr Punkte. */
+const feldbreite = (feld: number) => Math.sin(((Math.floor(feld / 120) + 0.5) / 60) * Math.PI);
+
+/** Die Buchstaben des Schriftzugs, je sieben Zeilen mit fünf Punkten. */
+const BUCHSTABEN = [
+  [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
+  ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
+  ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
+  ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+  [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+];
+const SCHRIFT = BUCHSTABEN.flatMap((zeilen, b) =>
+  zeilen.flatMap((zeile, y) => [...zeile].flatMap((zeichen, x) => (zeichen === "#" ? [[b * 6 + x, y]] : []))),
+);
+
+/** Erde mit Kontinenten und dem Schriftzug GLBES als Ring. w ist auf dem Ring 1 plus der Weg: So läuft ein Licht herum. */
+const planet: Form = (r) => {
+  const q = r();
+  if (q < 0.36) {
+    // Fünfmal der Schriftzug rundherum, dazwischen je eine Lücke, so breit wie ein Buchstabe.
+    const [spalte, zeile] = waehle(r, SCHRIFT);
+    const weg = (Math.floor(r() * 5) + (spalte + r()) / 36) / 5;
+    const a = weg * VOLL;
+    return [1.75 * Math.sin(a), (3 - zeile + r() - 0.5) * 0.062, 1.75 * Math.cos(a), 1 + weg];
+  }
+  if (q < 0.42) return [...aufKugel(r, 1.15), 0];
+  let feld = waehle(r, LAND);
+  while (r() > feldbreite(feld)) feld = waehle(r, LAND);
+  const laenge = (((feld % 120) + r()) / 120) * VOLL;
+  const breite = (0.5 - (Math.floor(feld / 120) + r()) / 60) * Math.PI;
+  const s = 1.17 * Math.cos(breite);
+  return [s * Math.sin(laenge), 1.17 * Math.sin(breite), s * Math.cos(laenge), 0];
+};
+
 /** Kamerablende: Ringe des Objektivs und sieben Lamellen (w = 1), die sich drehen. */
 const blende: Form = (r) => {
   const a = r() * VOLL;
@@ -311,7 +354,7 @@ const galaxie: Form = (r) => {
 };
 
 export const formen = {
-  knoten, stoff, koenig, wind, netz, klammern, globus, blende, skizze, gamepad, galaxie,
+  knoten, stoff, koenig, wind, netz, klammern, globus, planet, blende, skizze, gamepad, galaxie,
 } satisfies Record<string, Form>;
 
 export type Figur = keyof typeof formen;

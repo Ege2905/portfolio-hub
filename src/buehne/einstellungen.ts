@@ -21,6 +21,7 @@ export const einstellungen: Record<Figur, Einstellung> = {
   netz: { groesse: 0.86, neigung: 0.08, rundum: false, art: ART.signal, farbe: [0.8, 0.7, 1] },
   klammern: { groesse: 1.05, neigung: 0, rundum: false, art: ART.blinken, farbe: [1, 0.74, 0.66] },
   globus: { groesse: 0.95, neigung: 0.3, rundum: true, art: ART.signal, farbe: [0.66, 0.8, 1] },
+  planet: { groesse: 0.95, neigung: 0.3, rundum: true, art: ART.signal, farbe: [0.7, 0.84, 1] },
   blende: { groesse: 0.92, neigung: 0.1, rundum: false, art: ART.blende, farbe: [1, 0.78, 0.55] },
   skizze: { groesse: 0.9, neigung: 0.05, rundum: false, art: ART.signal, farbe: [0.7, 0.92, 0.82] },
   gamepad: { groesse: 0.95, neigung: -0.35, rundum: false, art: ART.signal, farbe: [0.98, 0.7, 0.78] },

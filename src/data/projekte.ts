@@ -38,6 +38,22 @@ export const projekte: Projekt[] = [
     repoUrl: "https://github.com/Ege2905/portfolio-hub",
   },
   {
+    slug: "glbes",
+    name: "GLBES",
+    figur: "planet",
+    rundgang: true,
+    kurz: "Vom Globus mitten ins echte Wetter von 420 lebendigen Städten fliegen.",
+    beschreibung: [
+      "Andere zeigen dir das Wetter als Zahl. Hier stehst du mittendrin: in 420 eigens gestalteten Städten, in denen das echte Wetter das Leben verändert. Bei Regen gehen Schirme auf, bei Kälte kommen Mäntel und Mützen, und nachts leuchten die Laternen.",
+      "Städte, Menschen und Globus entstehen live auf der Grafikkarte, ohne Fotos und ohne fertige 3D-Modelle. Dazu kommen Vorhersagen für sieben Tage, amtliche Warnungen für Deutschland und zwölf Sprachen.",
+      "Es gibt keinen eigenen Server und keine laufenden Kosten für den Betrieb. Ein Skript holt alle drei Stunden Vorhersagen und Weltkarten und legt sie als Dateien ab. Automatische Tests prüfen jede Änderung, bevor sie online geht.",
+    ],
+    technik: ["TypeScript", "Three.js", "GitHub Actions"],
+    status: "fertig",
+    repoUrl: "https://github.com/Ege2905/wetterglobus",
+    demoUrl: "https://www.glbes.com/",
+  },
+  {
     slug: "physiksimulation",
     name: "Physiksimulation",
     figur: "stoff",

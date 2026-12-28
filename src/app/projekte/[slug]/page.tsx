@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Demo } from "@/components/Demo";
 import { Einzelfigur } from "@/components/Einzelfigur";
 import { profil } from "@/data/profil";
+import { anschrift } from "@/lib/impressum";
 import { findeProjekt, projekteMitSeite, titelMitTrennung } from "@/lib/projekte";
 import styles from "./page.module.css";
 
@@ -56,7 +57,8 @@ export default async function Projektseite({ params }: Props) {
             )}
           </dl>
         </div>
-        <p>
+        <p className={styles.fuss}>
+          {anschrift() && <Link href="/impressum">Impressum</Link>}
           <Link href="/datenschutz">Datenschutz</Link>
         </p>
       </main>

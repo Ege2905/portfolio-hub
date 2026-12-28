@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { profil } from "@/data/profil";
-import styles from "./page.module.css";
+import { anschrift } from "@/lib/impressum";
+import styles from "../textseite.module.css";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
@@ -20,8 +21,14 @@ export default function Datenschutz() {
 
       <h2>Verantwortlich</h2>
       <p>
-        {profil.name}, erreichbar über{" "}
+        {profil.name}, erreichbar per E-Mail an <a href={`mailto:${profil.email}`}>{profil.email}</a> oder über{" "}
         {profil.linkedin ? <a href={profil.linkedin}>LinkedIn</a> : <a href={profil.github}>GitHub</a>}.
+        {anschrift() && (
+          <>
+            {" "}
+            Die Anschrift steht im <Link href="/impressum">Impressum</Link>.
+          </>
+        )}
       </p>
 
       <h2>Aufruf der Seite</h2>
@@ -47,6 +54,18 @@ export default function Datenschutz() {
         Die Demo von GLBES liegt dagegen auf einer eigenen Seite bei Vercel. Startest du sie, erhält Vercel deine
         IP-Adresse und technische Daten. Für aktuelle Vorhersagen fragt dein Browser beim Wetterdienst Open-Meteo in der
         Schweiz nach. Mehr dazu steht in der <a href="https://www.glbes.com/datenschutz/">Datenschutzerklärung von GLBES</a>.
+      </p>
+
+      <h2>E-Mails an mich</h2>
+      <p>
+        Schreibst du an {profil.email}, bekomme ich deine Adresse, deine Nachricht und alles, was du sonst mitschickst. Ich
+        nutze das nur, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO), und lösche die Mails, wenn dein Anliegen erledigt ist
+        und ich sie nicht aus rechtlichen Gründen aufheben muss.
+      </p>
+      <p>
+        Die Adresse ist eine Weiterleitung von ImprovMX Inc. in den USA. Wie der Dienst mit deiner Mail umgeht und worauf er
+        sich bei Daten in den USA stützt, steht in der{" "}
+        <a href="https://www.glbes.com/datenschutz/">Datenschutzerklärung von GLBES</a>, dort gilt dieselbe Adresse.
       </p>
 
       <h2>Links</h2>

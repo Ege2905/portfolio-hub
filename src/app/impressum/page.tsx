@@ -22,7 +22,7 @@ export default function Impressum() {
       <h1>Impressum</h1>
       <p>
         Angaben nach § 5 DDG und § 18 Abs. 1 MStV. Dieses Impressum gilt auch für das{" "}
-        <a href="https://ege2905.github.io/energie-dashboard/">Energie-Dashboard</a>.
+        <a href="https://ege2905.github.io/energie-dashboard/">Strom-Globus</a>.
       </p>
 
       <h2>Anbieter</h2>

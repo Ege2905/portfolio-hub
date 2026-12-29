@@ -92,9 +92,15 @@ export const projekte: Projekt[] = [
     figur: "wind",
     rundgang: true,
     kurz: "Wie Wind und Sonne den deutschen Strommix verändern, mit offenen Daten.",
-    beschreibung: [],
-    technik: ["TypeScript", "GitHub Actions"],
-    status: "geplant",
+    beschreibung: [
+      "Wie viel deutscher Strom kommt aus Wind und Sonne, und was passiert, wenn beides fehlt? Beim Scrollen geht es aus den Wolken zu einem Windrad, über ein Solarfeld und bis zum Strommix. Die echten Daten steuern dabei Wind, Sonne, Wolken und Regen in der Landschaft.",
+      "Die Diagramme zeigen den Strommix für 7 Tage, 30 Tage oder 12 Monate, auf Wunsch Stunde für Stunde. Dazu kommen drei Erkenntnisse, die sich mit den Daten aktualisieren. Fehlt ein Wert, bleibt eine Lücke, geschätzt wird nichts.",
+      "Es gibt keinen eigenen Server. Ein Skript holt mehrmals am Tag Daten der Bundesnetzagentur und von Open-Meteo, prüft sie und legt sie als Dateien zur Seite. Diagramme und 3D-Landschaft sind selbst geschrieben, ohne Diagrammbibliothek und ohne fertige Modelle.",
+    ],
+    technik: ["TypeScript", "Three.js", "GitHub Actions"],
+    status: "fertig",
+    repoUrl: "https://github.com/Ege2905/energie-dashboard",
+    demoUrl: "https://ege2905.github.io/energie-dashboard/",
   },
   {
     slug: "neuronales-netz",
